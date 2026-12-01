@@ -1,43 +1,30 @@
-import NavBar from "./components/NavBar";
+import { Route, Routes } from "react-router-dom";
+import SiteHeader from "./components/layout/SiteHeader";
+import SiteFooter from "./components/layout/SiteFooter";
+import ScrollManager from "./components/layout/ScrollManager";
+import HomePage from "./pages/HomePage";
+import { ProjectRoute } from "./pages/ProjectPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { useLanguage } from "./i18n/useLanguage";
 
-import ProyectList from "./components/ProyectList";
-// import Estudios from "./components/Estudios";
-import SobreMi from "./components/SobreMi";
+export default function App() {
+  const { t } = useLanguage();
 
-import Particulas from "./components/Particulas";
-import Timeline from "./components/TimeLine";
-import { estudios, experiencias } from "./utils/DataProyectos";
-import HorizontalTimeline from "./components/TimeLineEstudios";
-import Avilidades from "./components/Avilidades";
-import FormContacto from "./components/FormContacto";
-
-const Home = () => {
   return (
     <>
-      <div className="bg-home relative">
-        <Particulas />
-        <NavBar></NavBar>
-        <section id="sobreMi" className="z-20">
-          <SobreMi />
-        </section>
-        <Avilidades />
-        <h2 className="text-2xl text-white font-karla font-bold mt-20  mb-6">
-          Experiencia Laboral
-        </h2>
-        <Timeline items={experiencias} />
-        <section id="proyectos" className="z-20">
-          <ProyectList />
-        </section>
-        <section id="estudios" className="py-24 z-20">
-          <h1 className="">Educacion</h1>
-          <HorizontalTimeline items={estudios} />
-        </section>
-        <section>
-          <FormContacto />
-        </section>
-      </div>
+      <a href="#main" className="skip-link">
+        {t.nav.skip}
+      </a>
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects/:slug" element={<ProjectRoute />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <SiteFooter />
+      <ScrollManager />
     </>
   );
-};
-
-export default Home;
+}
